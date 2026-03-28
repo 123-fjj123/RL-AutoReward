@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-09-16 09:26:50 by Eclipse SUMO netedit Version 1.20.0
+laneChangeModel="SL2015" lcKeepRight="0" lcCooperative="-1" lcImpatience="1" lcStrategic="3" laneChangeModel="SL2015" lcKeepRight="0"/>
+
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="route0" color="1,1,0" edges="E0 E1"/>
+    <vType id="type1" accel="0.1" decel="4.5" sigma="0.5" length="4.7" maxSpeed="0.000001"/>
+    <vTypeDistribution id="typedist1">
+        <vType id="HV1" accel="3" decel="3" sigma="0.5" length="4.7" maxSpeed="27.78" color="1,0,1" carFollowModel="IDM" lcKeepRight="0" minGap="2" tau="1.1" laneChangeModel="SL2015"/>
+        <vType id="type2" accel="1.8" length="8" maxSpeed="27.78" probability="0.1" vClass="truck" color="0,1,1"/>
+    </vTypeDistribution>
+    <vType id="AV" accel="3" decel="10" sigma="0.5" length="4.7" maxSpeed="33.33" color="1,0,1"/> <!--加速度直接在py中限制-->
+    <flow id="f1" type="typedist1" begin="0" end="150" from="E0" to="E1" probability="0.5" departLane ="random" departSpeed="avg"/>
+        <!-- 通过设置maxSpeed和speedFactor为0，确保车辆不会移动 -->
+    <vehicle id="t1" type="type1" depart="0" route="route0" departPos="200" departLane="1"/>
+    <vehicle id="t2" type="type1" depart="0" route="route0" departPos="200" departLane="0"/>
+	<!--定义自动驾驶车辆类型-->
+    <trip id="DRL_AV" type="AV" from="E0" to="E1" depart="10" color="1,1,0" departLane ="1" departPos="0" departSpeed="30"/>
+</routes>
